@@ -1,0 +1,2 @@
+id,sourceId,latitude,longitude,address,status,assetType,ward,frontingStreet,side,sourceFeature,sourcePart,outsideApproximateBounds,possibleSpatialDuplicate
+BE-01259,BE-01259,43.7124819546195,-79.4278647237773,2793 Bathurst St,Existing,Mini,08,Glencairn Ave,North,2196,0,False,True

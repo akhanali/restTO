@@ -16,62 +16,67 @@ let multipleLocations = 0;
 let outsideToronto = 0;
 
 for (const feature of data.features) {
-  const properties = feature.properties ?? {};
-  const geometry = feature.geometry;
+    const properties = feature.properties ?? {};
 
-  // Count the geometry types.
-  const type = geometry?.type ?? "Missing";
-  geometryCounts[type] = (geometryCounts[type] ?? 0) + 1;
-
-  // Count the different bench statuses.
-  const status = properties.STATUS ?? "Unknown";
-  statusCounts[status] = (statusCounts[status] ?? 0) + 1;
-
-  // Check for duplicate bench identifiers.
-  const id = properties.ID;
-
-  if (id != null) {
-    if (seenIds.has(id)) {
-      duplicateIds++;
-    } else {
-      seenIds.add(id);
+    if (properties.STATUS !== "Existing") {
+        continue;
     }
-  }
 
-  // Extract the coordinates.
-  let coordinates = null;
+    const geometry = feature.geometry;
 
-  if (type === "Point") {
-    coordinates = geometry.coordinates;
-  } else if (type === "MultiPoint") {
-    coordinates = geometry.coordinates[0];
+    // Count the geometry types.
+    const type = geometry?.type ?? "Missing";
+    geometryCounts[type] = (geometryCounts[type] ?? 0) + 1;
 
-    if (geometry.coordinates.length > 1) {
-      multipleLocations++;
+    // Count the different bench statuses.
+    const status = properties.STATUS ?? "Unknown";
+    statusCounts[status] = (statusCounts[status] ?? 0) + 1;
+
+    // Check for duplicate bench identifiers.
+    const id = properties.ID;
+
+    if (id != null) {
+        if (seenIds.has(id)) {
+            duplicateIds++;
+        } else {
+            seenIds.add(id);
+        }
     }
-  }
 
-  if (
-    !Array.isArray(coordinates) ||
-    coordinates.length < 2 ||
-    !Number.isFinite(coordinates[0]) ||
-    !Number.isFinite(coordinates[1])
-  ) {
-    missingCoordinates++;
-    continue;
-  }
+    // Extract the coordinates.
+    let coordinates = null;
 
-  const [longitude, latitude] = coordinates;
+    if (type === "Point") {
+        coordinates = geometry.coordinates;
+    } else if (type === "MultiPoint") {
+        coordinates = geometry.coordinates[0];
 
-  // Approximate Toronto bounding box for detecting suspicious data.
-  if (
-    latitude < 43.55 ||
-    latitude > 43.90 ||
-    longitude < -79.65 ||
-    longitude > -79.10
-  ) {
-    outsideToronto++;
-  }
+        if (geometry.coordinates.length > 1) {
+            multipleLocations++;
+        }
+    }
+
+    if (
+        !Array.isArray(coordinates) ||
+        coordinates.length < 2 ||
+        !Number.isFinite(coordinates[0]) ||
+        !Number.isFinite(coordinates[1])
+    ) {
+        missingCoordinates++;
+        continue;
+    }
+
+    const [longitude, latitude] = coordinates;
+
+    // Approximate Toronto bounding box for detecting suspicious data.
+    if (
+        latitude < 43.55 ||
+        latitude > 43.90 ||
+        longitude < -79.65 ||
+        longitude > -79.10
+    ) {
+        outsideToronto++;
+    }
 }
 
 console.log("Total records:", data.features.length);
