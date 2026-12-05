@@ -1,0 +1,31 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f8faf8;
+}
+
+.header {
+  padding: 20px 32px;
+  background-color: white;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.header h1 {
+  margin: 0;
+  color: #256b4a;
+}
+
+.header p {
+  margin: 6px 0 0;
+  color: #666;
+}
+
+.map-wrapper {
+  height: calc(100vh - 100px);
+  min-height: 450px;
+}
