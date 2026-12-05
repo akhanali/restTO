@@ -1,207 +1,455 @@
 
-.app-shell {
-  width: 100%;
-  min-height: 100dvh;
-}
+/* ==============================
+   RestTO — Design System
+   ============================== */
 
-/* Header */
-
-.app-header {
-  height: 88px;
-  padding: 16px 28px;
-  background: white;
-  border-bottom: 1px solid #e5e7eb;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.app-header h1 {
-  margin: 0;
-  color: #246b4c;
-  font-size: 30px;
-}
-
-.app-header p {
-  margin: 4px 0 0;
-  color: #6b7280;
-  font-size: 14px;
-}
-
-.header-label {
-  font-size: 13px;
-  color: #47745b;
-  font-weight: 600;
-}
-
-/* Main layout */
-
-.explore-layout {
-  display: grid;
-  grid-template-columns: 350px minmax(0, 1fr);
-
-  width: 100%;
-  height: calc(100dvh - 88px);
-  min-height: 500px;
-}
-
-/* Sidebar */
-
-.sidebar {
-  padding: 28px 24px;
-  background: white;
-  border-right: 1px solid #e5e7eb;
-  overflow-y: auto;
-}
-
-.sidebar h2 {
-  font-size: 22px;
-  margin: 0 0 10px;
-}
-
-.sidebar-description {
-  font-size: 14px;
-  color: #6b7280;
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-.data-status {
-  padding: 12px;
-  border-radius: 8px;
-  background: #eef7f1;
-  color: #246b4c;
-  font-size: 13px;
-  margin-bottom: 24px;
-}
-
-.location-card {
-  padding: 18px;
-  background: #f8faf9;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  margin-bottom: 28px;
-}
-
-.location-card h3,
-.results-section h3 {
-  font-size: 16px;
-  margin: 0 0 12px;
-}
-
-.location-card p {
-  font-size: 14px;
-  color: #6b7280;
-  margin: 0;
-}
-
-.clear-button {
-  margin-top: 12px;
-  padding: 8px 12px;
-  border: none;
-  border-radius: 6px;
-  background: #e0eee5;
-  color: #246b4c;
-  cursor: pointer;
-}
-
-.clear-button:hover {
-  background: #cde5d5;
-}
-
-/* Bench results */
-
-.bench-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.bench-card {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-
-  padding: 14px 0;
-  border-bottom: 1px solid #edf0ee;
-}
-
-.bench-card strong {
-  font-size: 14px;
-}
-
-.bench-card p {
-  font-size: 12px;
-  color: #6b7280;
-  margin: 5px 0 0;
-}
-
-.distance {
-  font-size: 13px;
-  font-weight: 600;
-  color: #246b4c;
-  white-space: nowrap;
-}
-
-.empty-message,
-.distance-note,
-.data-credit {
-  color: #6b7280;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.distance-note {
-  margin-top: 18px;
-}
-
-.data-credit {
-  margin-top: 30px;
-  font-size: 12px;
-}
-
-/* Map */
-
-.map-panel {
-  position: relative;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.map-view {
-  width: 100%;
-  height: 100%;
-}
-
-/* Mobile layout */
-
-@media (max-width: 750px) {
+   :root {
+    --green: #246b4c;
+    --green-dark: #185338;
+    --green-light: #e9f4ed;
+  
+    --background: #f8faf9;
+    --surface: #ffffff;
+    --surface-muted: #f5f8f6;
+  
+    --text: #1f2937;
+    --text-muted: #64748b;
+  
+    --border: #e3e9e5;
+  
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  }
+  
+  /* ==============================
+     Application Layout
+     ============================== */
+  
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100dvh;
+    background: var(--background);
+  }
+  
+  /* ==============================
+     Header
+     ============================== */
+  
   .app-header {
-    padding: 14px 18px;
+    height: 88px;
+    flex-shrink: 0;
+  
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  
+    padding: 16px 32px;
+  
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
   }
-
+  
+  .app-header h1 {
+    margin: 0;
+    color: var(--green);
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -1px;
+  }
+  
+  .app-header p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  
   .header-label {
-    display: none;
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 600;
   }
-
+  
+  /* ==============================
+     Explore Page
+     ============================== */
+  
   .explore-layout {
-    grid-template-columns: 1fr;
-    height: auto;
-    min-height: 0;
+    display: grid;
+    grid-template-columns: 370px minmax(0, 1fr);
+  
+    width: 100%;
+    height: calc(100dvh - 88px);
+    min-height: 500px;
   }
-
-  .map-panel {
-    height: 60dvh;
-    min-height: 350px;
-    order: 1;
-  }
-
+  
+  /* ==============================
+     Sidebar
+     ============================== */
+  
   .sidebar {
-    order: 2;
-    border-right: none;
-    border-top: 1px solid #e5e7eb;
-    padding: 24px 18px;
+    min-width: 0;
+    padding: 28px 24px;
+  
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+  
+    overflow-y: auto;
+    scrollbar-width: thin;
   }
-}
+  
+  .sidebar h2 {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  
+  .sidebar-description {
+    margin: 0 0 24px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+  
+  /* ==============================
+     Dataset Status
+     ============================== */
+  
+  .data-status {
+    display: flex;
+    align-items: center;
+  
+    padding: 13px 15px;
+    margin-bottom: 24px;
+  
+    background: var(--green-light);
+    border-radius: 9px;
+  
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  
+  /* ==============================
+     Selected Location
+     ============================== */
+  
+  .location-card {
+    padding: 18px;
+    margin-bottom: 30px;
+  
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  
+  .location-card h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  
+  .location-card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  
+  /* ==============================
+     Buttons
+     ============================== */
+  
+  .clear-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    margin-top: 14px;
+    padding: 9px 14px;
+  
+    border: none;
+    border-radius: 8px;
+  
+    background: #e0eee5;
+    color: var(--green-dark);
+  
+    font-size: 13px;
+    font-weight: 600;
+  
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  
+  .clear-button:hover {
+    background: #cce6d5;
+  }
+  
+  .clear-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  /* Header's location button */
+  
+  .app-header .clear-button {
+    margin-top: 0;
+    padding: 11px 16px;
+  }
+  
+  /* ==============================
+     Results Section
+     ============================== */
+  
+  .results-section h3 {
+    margin: 0 0 16px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  
+  .empty-message {
+    padding: 20px;
+    background: var(--surface-muted);
+    border-radius: var(--radius);
+  
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  
+  /* ==============================
+     Bench List
+     ============================== */
+  
+  .bench-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .bench-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  
+    padding: 16px;
+  
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  
+    box-shadow: var(--shadow);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  
+  .bench-card:hover {
+    border-color: #a2cbb1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+  }
+  
+  .bench-card > div {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .bench-card strong {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  
+  .bench-card p {
+    margin: 5px 0 0;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+  
+  .distance {
+    flex-shrink: 0;
+  
+    padding: 5px 8px;
+    border-radius: 6px;
+  
+    background: var(--green-light);
+    color: var(--green-dark);
+  
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  
+  /* ==============================
+     Bench Actions
+     ============================== */
+  
+  .focus-bench-button,
+  .directions-link {
+    display: inline-flex;
+    align-items: center;
+  
+    margin-top: 12px;
+  
+    color: var(--green);
+    background: transparent;
+  
+    border: none;
+    padding: 3px 0;
+  
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+  
+    text-decoration: none;
+    cursor: pointer;
+  }
+  
+  .focus-bench-button {
+    margin-right: 14px;
+  }
+  
+  .focus-bench-button:hover,
+  .directions-link:hover {
+    color: var(--green-dark);
+    text-decoration: underline;
+  }
+  
+  .focus-bench-button:focus-visible,
+  .directions-link:focus-visible,
+  .clear-button:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+  }
+  
+  /* ==============================
+     Notes and Attribution
+     ============================== */
+  
+  .distance-note,
+  .data-credit {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  
+  .distance-note {
+    margin-top: 20px;
+  }
+  
+  .data-credit {
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  
+  /* ==============================
+     Map
+     ============================== */
+  
+  .map-panel {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  
+  .map-view {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .leaflet-container {
+    font-family: inherit;
+  }
+  
+  /* ==============================
+     Tablet
+     ============================== */
+  
+  @media (max-width: 950px) {
+    .explore-layout {
+      grid-template-columns: 320px minmax(0, 1fr);
+    }
+  
+    .sidebar {
+      padding: 24px 18px;
+    }
+  }
+  
+  /* ==============================
+     Mobile
+     ============================== */
+  
+  @media (max-width: 700px) {
+    .app-header {
+      height: auto;
+      min-height: 76px;
+      padding: 14px 18px;
+      gap: 12px;
+    }
+  
+    .app-header h1 {
+      font-size: 25px;
+    }
+  
+    .app-header p {
+      font-size: 11px;
+    }
+  
+    .app-header .clear-button {
+      padding: 9px 11px;
+      font-size: 12px;
+    }
+  
+    .header-label {
+      display: none;
+    }
+  
+    .explore-layout {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      min-height: 0;
+    }
+  
+    .map-panel {
+      order: 1;
+      width: 100%;
+      height: 52dvh;
+      min-height: 320px;
+    }
+  
+    .sidebar {
+      order: 2;
+      width: 100%;
+      overflow: visible;
+  
+      padding: 24px 18px;
+  
+      border-right: none;
+      border-top: 1px solid var(--border);
+    }
+  
+    .sidebar h2 {
+      font-size: 21px;
+    }
+  
+    .bench-card {
+      padding: 16px;
+    }
+  }
+  
