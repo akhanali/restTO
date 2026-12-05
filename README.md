@@ -2,7 +2,14 @@
 
 **Find a place to rest in Toronto.**
 
-RestTO is an interactive web application that helps people discover public benches across Toronto and find nearby places to rest.
+[Live Demo](https://restto-tau.vercel.app/) | [GitHub Repository](https://github.com/akhanali/restTO)
+
+RestTO helps Toronto residents discover nearby public benches
+through an interactive map built with real municipal open data.
+
+The project aims to make urban walking more comfortable and
+accessible by helping people locate places to rest.
+
 
 ### Features
 - Interactive map of 2,042 recorded existing public benches
