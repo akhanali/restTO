@@ -1,0 +1,33 @@
+{
+  "method": "nearest graph vertex, projected to EPSG:26917 (UTM zone 17N)",
+  "bench_status": "Existing",
+  "matched_benches": 2042,
+  "graph_nodes": 72590,
+  "graph_components": 4,
+  "component_sizes_nodes": [
+    72307,
+    275,
+    6,
+    2
+  ],
+  "benches_by_nearest_node_component": {
+    "1": 2042,
+    "2": 0,
+    "3": 0,
+    "4": 0
+  },
+  "offset_median_m": 22.2,
+  "offset_p90_m": 49.85,
+  "offset_p95_m": 67.13,
+  "offset_max_m": 241.76,
+  "offset_over_25m": 857,
+  "offset_over_50m": 202,
+  "offset_over_100m": 40,
+  "review_threshold_m": 50.0,
+  "caveats": [
+    "Nearest vertex is not necessarily nearest point on a pedestrian edge.",
+    "Large offsets may simply reflect long network edges or generalized geometry.",
+    "Matching does not guarantee physical, legal, or accessible pedestrian access.",
+    "This script does not modify source data or the graph."
+  ]
+}

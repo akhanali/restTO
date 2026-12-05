@@ -1,0 +1,31 @@
+{
+  "method": "nearest geometric graph segment using Shapely STRtree (EPSG:26917)",
+  "bench_status": "Existing",
+  "matched_benches": 2042,
+  "graph_edges": 95042,
+  "graph_components": 4,
+  "benches_by_edge_component": {
+    "1": 2042,
+    "2": 0,
+    "3": 0,
+    "4": 0
+  },
+  "offset_median_m": 1.71,
+  "offset_p90_m": 5.56,
+  "offset_p95_m": 8.11,
+  "offset_max_m": 62.25,
+  "offset_over_25m": 9,
+  "offset_over_50m": 1,
+  "offset_over_100m": 0,
+  "review_threshold_m": 50.0,
+  "notes": [
+    "Closest geometric edge can be inaccessible because of walls, fences, bridges, road sides, or other barriers.",
+    "Projection onto an edge is a diagnostic; this does not insert snapped points into the routing graph.",
+    "The base graph must be validated for pedestrian access, connectivity and up-to-date conditions before routing.",
+    "The closest edge may change when several edges are equally distant.",
+    "No existing benches, network edges, or source records are deleted or modified."
+  ],
+  "vertex_offset_median_m": 22.2,
+  "median_vertex_minus_edge_m": 19.8,
+  "vertex_vs_edge_note": "Comparison uses vertex matches from an earlier run; regenerate both after network changes."
+}

@@ -1,0 +1,70 @@
+{
+  "source_features": 87105,
+  "geometry_types": {
+    "MultiLineString": 87105
+  },
+  "multi_part_features": 0,
+  "nodes": 72590,
+  "edges": 95042,
+  "connected_components": 4,
+  "largest_component_nodes": 72307,
+  "largest_component_pct_nodes": 99.61,
+  "duplicate_edges_collapsed_in_graph": 2,
+  "invalid_or_degenerate_segments_skipped": 0,
+  "segments_longer_than_1km": 8,
+  "source_lengths_compared": 87105,
+  "source_length_discrepancies_over_20pct": 2,
+  "road_type_counts": {
+    "Local": 33093,
+    "Collector": 11994,
+    " ": 790,
+    "Trail": 8212,
+    "Major Arterial": 8430,
+    "Pathway": 832,
+    "Pending": 709,
+    "Laneway": 4290,
+    "Other": 2788,
+    "Walkway": 10043,
+    "Minor Arterial": 5863,
+    "Access Road": 61
+  },
+  "sidewalk_description_counts": {
+    "Sidewalk on both sides": 41035,
+    "Sidewalk on north side only": 2966,
+    "Not applicable": 8378,
+    "N/A": 830,
+    "Laneway without any sidewalks": 4192,
+    "No sidewalk on either side": 8497,
+    "City walkway": 9951,
+    " ": 1866,
+    "Sidewalk on west side only": 1807,
+    "Sidewalk on south side only": 2908,
+    "Sidewalk on east side only": 1880,
+    "Sidewalk on east side; partially on other side": 420,
+    "Recreational Trail": 248,
+    "Sidewalk on west side; partially on other side": 361,
+    "Laneway with at least partial sidewalk on one side": 45,
+    "Partial sidewalk on at least one side": 1535,
+    "Laneway with sidewalk on east side": 9,
+    "Roadway under development; some sidewalk present": 31,
+    "Roadway under development": 106,
+    "No Sidewalk on either side": 4,
+    "Laneway with sidewalk on west side": 12,
+    "Sidewalk on south side; partially on other side": 2,
+    "Laneway with sidewalk on both sides": 12,
+    "Sidewalk on north side; partially on other side": 7,
+    "Not applicable; may be outdated": 3
+  },
+  "crosswalk_type_counts": {
+    "Not specified": 77797,
+    "ts": 7151,
+    "ns": 1683,
+    "pc": 474
+  },
+  "notes": [
+    "Edges are undirected and weighted using geodesic length of consecutive vertices.",
+    "Only matching coordinates after 8-decimal rounding are connected; no automatic gap-bridging or intersection splitting.",
+    "Source geometry prioritizes topology over precise sidewalk positioning.",
+    "Graph is for exploratory analysis; not yet a validated, accessible pedestrian-routing network."
+  ]
+}

@@ -1,0 +1,2 @@
+benchId,address,ward,benchLatitude,benchLongitude,edgeStartNodeId,edgeEndNodeId,edgeLengthMetres,fractionAlongEdge,alongEdgeFromStartMetres,snappedLatitude,snappedLongitude,component,offsetMetres,needsReview,nodeOffsetMetres,vertexMinusEdgeMetres
+BE-00536,4738 Steeles Ave W,07,43.7644228683259,-79.5763439148522,"-79.57713685,43.76365753","-79.57489562,43.76416202",188.98,0.456138,86.2,43.76388765,-79.57611454,1,62.25,True,106.31,44.06
